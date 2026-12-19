@@ -71,5 +71,13 @@ If they give you a riff's onset grid and ask how long its cycle is, work out the
 1. After every edit, run `make` (all charts) or `make pdf/Artist_-_Title.pdf` (one chart). Fix every warning, especially "barcheck failed".
 2. If `lilypond` isn't on PATH, try `pip install lilypond` and run `make LILYPOND="$(python3 -c 'import lilypond; print(lilypond.executable())')"`.
 3. If it still can't be compiled, count every bar by hand and say that you couldn't compile.
-4. If asked to check how it looks, render a page with `pdftoppm -r 80 -png` and look at it.
+4. If asked to check how it looks, render it with `scripts/preview.sh` (or `lilypond --png`) and look at the PNG.
 5. Show only the new or changed bars in chat, not the whole file again.
+
+## Phone preview
+
+The owner sometimes transcribes from their phone and follows the render on a private artifact page: https://claude.ai/artifact/KhcNjaFYHTSRRWcVkX5juX ("Chart preview").
+
+- A PostToolUse hook (`.claude/settings.json`) runs `scripts/preview.sh` after every edit to `charts/*.ly`. It builds the PDF and writes `pdf/preview.html`, a self-contained page with that chart's PNG pages and any LilyPond warnings. If LilyPond warns, the hook reports it back to you; fix it first.
+- After each chart edit, republish `pdf/preview.html` to that URL with the Artifact tool (pass `url`, and read the artifact first if this conversation hasn't yet). Never create a new preview artifact.
+- To preview a chart without editing it, run `scripts/preview.sh charts/Artist_-_Title.ly` and then republish.
