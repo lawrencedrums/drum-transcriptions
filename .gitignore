@@ -1,0 +1,4 @@
+pdf/
+*.midi
+*.mid
+.DS_Store
