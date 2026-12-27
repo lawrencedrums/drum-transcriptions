@@ -8,7 +8,7 @@ PDFS   := $(patsubst charts/%.ly,pdf/%.pdf,$(CHARTS))
 all: $(PDFS)
 
 pdf/%.pdf: charts/%.ly | pdf
-	$(LILYPOND) -s -o pdf/$* $<
+	$(LILYPOND) --loglevel=WARN -o pdf/$* $<
 
 pdf:
 	mkdir -p pdf

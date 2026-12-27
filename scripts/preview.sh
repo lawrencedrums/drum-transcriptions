@@ -28,7 +28,7 @@ rm -rf "$out" && mkdir -p "$out"
 # Same PDF that `make` builds, plus PNG pages for the preview.
 set +e
 make -s "pdf/$name.pdf" >/dev/null 2>"$out/make.log"
-"$LILYPOND" -s --png -dresolution=150 -o "$out/$name" "$chart" 2>"$out/lily.log"
+"$LILYPOND" --loglevel=WARN --png -dresolution=150 -o "$out/$name" "$chart" 2>"$out/lily.log"
 status=$?
 set -e
 log=$(grep -hiE 'warning|error|barcheck' "$out/make.log" "$out/lily.log" | sort -u || true)
