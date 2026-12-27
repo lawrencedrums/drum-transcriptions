@@ -1,0 +1,11 @@
+extension-name: Annotate
+short-description: Comment on the engraved music and let Claude edit the source
+description: <
+  PROTOTYPE. Mark up the Music View; Claude turns the comments into LilyPond edits.
+>
+maintainers: [
+  LW
+]
+version: 0.1.0
+api-version: 0.9.0
+license: GPL

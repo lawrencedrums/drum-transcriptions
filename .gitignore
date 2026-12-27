@@ -2,3 +2,5 @@ pdf/
 *.midi
 *.mid
 .DS_Store
+__pycache__/
+frescobaldi/*/settings.conf
